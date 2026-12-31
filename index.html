@@ -923,6 +923,90 @@
         </div>
       </div>
 
+      <!-- Remaining Time Until Next Year Countdown (With Predefined Value Presets) -->
+      <div id="next-year-countdown-card" class="desk-panel rounded-2xl p-4 space-y-3 border border-amber-400/30 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold block">⏳ Countdown to New Beginning</span>
+            <h3 id="ny-cd-heading" class="text-sm sm:text-base font-bold" style="font-family: 'Playfair Display', 'Noto Sans Telugu', serif;">
+              Remaining Time Until 2027
+            </h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="ny-cd-target-lbl" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-black/30 border border-white/15 text-amber-200">
+              Jan 1, 2027 • 00:00:00
+            </span>
+            <button type="button" onclick="toggleDrawer('ny-cd-config-drawer')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-[11px] font-bold text-amber-100 transition">
+              ⚙️ Set Predefined Value
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Countdown Tiles (Days / Hours / Minutes / Seconds) -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+          <div class="rounded-xl bg-black/35 border border-white/10 py-2.5 px-1">
+            <div id="ny-cd-days" class="text-xl sm:text-3xl font-mono font-bold text-amber-300 leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider opacity-70 mt-1">Days</div>
+          </div>
+          <div class="rounded-xl bg-black/35 border border-white/10 py-2.5 px-1">
+            <div id="ny-cd-hours" class="text-xl sm:text-3xl font-mono font-bold text-orange-300 leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider opacity-70 mt-1">Hours</div>
+          </div>
+          <div class="rounded-xl bg-black/35 border border-white/10 py-2.5 px-1">
+            <div id="ny-cd-mins" class="text-xl sm:text-3xl font-mono font-bold text-rose-300 leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider opacity-70 mt-1">Minutes</div>
+          </div>
+          <div class="rounded-xl bg-black/35 border border-white/10 py-2.5 px-1">
+            <div id="ny-cd-secs" class="text-xl sm:text-3xl font-mono font-bold text-emerald-300 leading-none">00</div>
+            <div class="text-[10px] uppercase tracking-wider opacity-70 mt-1">Seconds</div>
+          </div>
+        </div>
+
+        <!-- Subtle Year Progress Bar & Status -->
+        <div class="space-y-1">
+          <div class="w-full h-1.5 rounded-full bg-black/40 overflow-hidden">
+            <div id="ny-cd-progress" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] opacity-80">
+            <span id="ny-cd-status">Counting down to the New Year...</span>
+            <label class="flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="ny-cd-autoburn" type="checkbox" onchange="toggleCountdownAutoBurn(this.checked)" class="w-3.5 h-3.5 accent-amber-500 rounded" />
+              <span>🔥 Auto-Burn at 00:00:00</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Collapsible Predefined Value Presets & Custom Target Picker -->
+        <div id="ny-cd-config-drawer" class="hidden pt-2.5 border-t border-white/15 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] uppercase tracking-wider opacity-70 mr-1">Predefined Presets:</span>
+            <button type="button" onclick="applyCountdownPreset('nextyear')" data-cdpreset="nextyear" class="cd-preset-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition">
+              🎆 Next Year (<span id="ny-cd-preset-yr">2027</span>)
+            </button>
+            <button type="button" onclick="applyCountdownPreset('midnight')" data-cdpreset="midnight" class="cd-preset-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition">
+              🌙 Tonight Midnight
+            </button>
+            <button type="button" onclick="applyCountdownPreset('1hour')" data-cdpreset="1hour" class="cd-preset-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition">
+              ⏰ 1 Hour
+            </button>
+            <button type="button" onclick="applyCountdownPreset('10min')" data-cdpreset="10min" class="cd-preset-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition">
+              ⏱️ 10 Min
+            </button>
+            <button type="button" onclick="applyCountdownPreset('1min')" data-cdpreset="1min" class="cd-preset-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition">
+              ⚡ 1 Min Test
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-[11px] opacity-80">Custom Predefined Date &amp; Time:</label>
+            <input id="ny-cd-custom-in" type="datetime-local" class="flex-1 min-w-[190px] px-2.5 py-1.5 rounded-lg bg-black/35 border border-white/15 text-xs text-amber-100 focus:outline-none focus:border-amber-400" />
+            <button type="button" onclick="saveCustomCountdownTarget()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold transition">
+              ✓ Apply Value
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Burn Paper Workspace -->
       <div id="burn-paper-workspace" class="max-w-4xl mx-auto space-y-3">
         <!-- Editing Banner -->
@@ -1404,6 +1488,9 @@
       videos: [],
       photos: [],
       customSongs: [],
+      countdownPreset: localStorage.getItem('ied_cdPreset') || 'nextyear',
+      countdownTargetTs: parseInt(localStorage.getItem('ied_cdTargetTs') || '0', 10),
+      countdownAutoBurn: localStorage.getItem('ied_cdAutoBurn') === 'true',
       keepsakePreview: false,
       keepsake: {
         ...DEFAULT_KEEPSAKE,
@@ -1513,6 +1600,7 @@
       document.getElementById('btn-post-action').textContent = t('btnPostAction');
       document.getElementById('vtab-post-lbl').textContent = `${state.futureYear} Posted Letters`;
       document.getElementById('vtab-burn-lbl').textContent = `${state.pastYear} Burned Backups`;
+      updateCountdownLabels();
       renderPrompts();
     }
 
@@ -3213,6 +3301,9 @@
       }
       const postDate = document.getElementById('post-date');
       if (postDate) postDate.value = `${state.futureYear}-12-31`;
+      if (state.countdownPreset === 'nextyear') {
+        applyCountdownPreset('nextyear', true);
+      }
       applyTranslations();
       toast(`Years updated: ${state.pastYear} → ${state.futureYear}`);
     }
@@ -3949,6 +4040,184 @@ Open our memories here 👇</textarea>
       }
     }
 
+    /* ==========================================================================
+       12. REMAINING TIME TO NEXT YEAR COUNTDOWN (WITH PREDEFINED PRESETS)
+       ========================================================================== */
+    let countdownTimerInt = null;
+    let countdownAutoBurnTriggered = false;
+
+    function toLocalDatetimeInputValue(dateObj) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    function getPredefinedNextYearTs() {
+      // Predefined default target: January 1st, 00:00:00 of state.futureYear (e.g., 2027)
+      return new Date(state.futureYear, 0, 1, 0, 0, 0, 0).getTime();
+    }
+
+    function updateCountdownLabels() {
+      const heading = document.getElementById('ny-cd-heading');
+      const presetYr = document.getElementById('ny-cd-preset-yr');
+      if (presetYr) presetYr.textContent = state.futureYear;
+      if (heading) {
+        if (state.lang === 'te') {
+          heading.textContent = state.countdownPreset === 'nextyear'
+            ? `${state.futureYear} రావడానికి మిగిలిన సమయం`
+            : `బర్న్ కౌంట్‌డౌన్ (${state.futureYear})`;
+        } else {
+          heading.textContent = state.countdownPreset === 'nextyear'
+            ? `Remaining Time Until ${state.futureYear}`
+            : `Predefined Burn Countdown`;
+        }
+      }
+    }
+
+    function highlightCountdownPreset() {
+      document.querySelectorAll('.cd-preset-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-cdpreset') === state.countdownPreset;
+        btn.className = `cd-preset-btn px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition ${
+          active ? 'bg-amber-500 text-stone-950 border-amber-400' : 'bg-black/25 border-white/15 opacity-80 hover:opacity-100'
+        }`;
+      });
+    }
+
+    function applyCountdownPreset(preset, silent = false) {
+      const now = new Date();
+      let targetTs = getPredefinedNextYearTs();
+
+      if (preset === 'nextyear') {
+        targetTs = getPredefinedNextYearTs();
+      } else if (preset === 'midnight') {
+        const tonight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+        targetTs = tonight.getTime();
+      } else if (preset === '1hour') {
+        targetTs = Date.now() + 60 * 60 * 1000;
+      } else if (preset === '10min') {
+        targetTs = Date.now() + 10 * 60 * 1000;
+      } else if (preset === '1min') {
+        targetTs = Date.now() + 60 * 1000;
+      }
+
+      state.countdownPreset = preset;
+      state.countdownTargetTs = targetTs;
+      countdownAutoBurnTriggered = false;
+      localStorage.setItem('ied_cdPreset', preset);
+      localStorage.setItem('ied_cdTargetTs', String(targetTs));
+
+      syncCountdownInputs();
+      updateCountdownLabels();
+      highlightCountdownPreset();
+      tickNextYearCountdown();
+      if (!silent) toast('Countdown predefined value updated! ⏳');
+    }
+
+    function saveCustomCountdownTarget() {
+      const inp = document.getElementById('ny-cd-custom-in');
+      if (!inp || !inp.value) return toast('Please select a valid date & time.', true);
+      const parsed = new Date(inp.value).getTime();
+      if (isNaN(parsed)) return toast('Invalid date & time.', true);
+
+      state.countdownPreset = 'custom';
+      state.countdownTargetTs = parsed;
+      countdownAutoBurnTriggered = false;
+      localStorage.setItem('ied_cdPreset', 'custom');
+      localStorage.setItem('ied_cdTargetTs', String(parsed));
+
+      syncCountdownInputs();
+      updateCountdownLabels();
+      highlightCountdownPreset();
+      tickNextYearCountdown();
+      toast('Custom countdown value saved! ⏳');
+    }
+
+    function toggleCountdownAutoBurn(checked) {
+      state.countdownAutoBurn = !!checked;
+      localStorage.setItem('ied_cdAutoBurn', String(state.countdownAutoBurn));
+      if (state.countdownAutoBurn) {
+        toast('Auto-Burn enabled when countdown reaches 00:00:00 🔥');
+      }
+    }
+
+    function syncCountdownInputs() {
+      const targetDate = new Date(state.countdownTargetTs);
+      const lbl = document.getElementById('ny-cd-target-lbl');
+      const customIn = document.getElementById('ny-cd-custom-in');
+      const autoChk = document.getElementById('ny-cd-autoburn');
+
+      if (lbl && !isNaN(targetDate.getTime())) {
+        lbl.textContent = targetDate.toLocaleString(undefined, {
+          month: 'short', day: 'numeric', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+        });
+      }
+      if (customIn && !isNaN(targetDate.getTime())) {
+        customIn.value = toLocalDatetimeInputValue(targetDate);
+      }
+      if (autoChk) autoChk.checked = state.countdownAutoBurn;
+    }
+
+    function tickNextYearCountdown() {
+      const now = Date.now();
+      const target = state.countdownTargetTs || getPredefinedNextYearTs();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('ny-cd-days', String(days).padStart(2, '0'));
+      setT('ny-cd-hours', String(hours).padStart(2, '0'));
+      setT('ny-cd-mins', String(mins).padStart(2, '0'));
+      setT('ny-cd-secs', String(secs).padStart(2, '0'));
+
+      // Progress bar (full year progress when on nextyear preset)
+      const progEl = document.getElementById('ny-cd-progress');
+      const statusEl = document.getElementById('ny-cd-status');
+      if (state.countdownPreset === 'nextyear') {
+        const yearStart = new Date(state.futureYear - 1, 0, 1, 0, 0, 0, 0).getTime();
+        const pct = Math.min(100, Math.max(0, ((now - yearStart) / Math.max(1, target - yearStart)) * 100));
+        if (progEl) progEl.style.width = `${pct.toFixed(2)}%`;
+        if (statusEl) {
+          statusEl.textContent = diff > 0
+            ? `${state.pastYear} is ${pct.toFixed(2)}% complete — get ready to burn & welcome ${state.futureYear}!`
+            : `🎉 Happy New Year ${state.futureYear}! Time to burn the past & begin fresh!`;
+        }
+      } else {
+        if (progEl) progEl.style.width = diff > 0 ? '65%' : '100%';
+        if (statusEl) {
+          statusEl.textContent = diff > 0
+            ? `Predefined countdown active — release when ready.`
+            : `🔥 Countdown reached 00:00:00! Ready to burn!`;
+        }
+      }
+
+      // Optional Auto-Burn trigger when countdown reaches zero
+      if (diff === 0 && state.countdownAutoBurn && !countdownAutoBurnTriggered) {
+        countdownAutoBurnTriggered = true;
+        const burnView = document.getElementById('view-burn');
+        const paperWork = document.getElementById('burn-paper-workspace');
+        if (burnView && !burnView.classList.contains('hidden') && paperWork && !paperWork.classList.contains('hidden')) {
+          startBurnSequence();
+        }
+      }
+    }
+
+    function initNextYearCountdown() {
+      if (!state.countdownTargetTs || isNaN(state.countdownTargetTs) || state.countdownPreset === 'nextyear') {
+        state.countdownPreset = 'nextyear';
+        state.countdownTargetTs = getPredefinedNextYearTs();
+      }
+      syncCountdownInputs();
+      updateCountdownLabels();
+      highlightCountdownPreset();
+      tickNextYearCountdown();
+      clearInterval(countdownTimerInt);
+      countdownTimerInt = setInterval(tickNextYearCountdown, 1000);
+    }
+
     async function initApp() {
       try {
         // Hydrate shared WhatsApp gift link payload if present in URL hash
@@ -3975,6 +4244,7 @@ Open our memories here 👇</textarea>
         // Hydrate initial UI views
         applyTranslations();
         selectBurnEffect(state.burnEffect);
+        initNextYearCountdown();
         setEnvelopeStyle(state.envStyle);
         renderStamp();
         renderPostGoals();
